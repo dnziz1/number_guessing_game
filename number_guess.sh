@@ -62,10 +62,12 @@ NEW_GAMES_PLAYED=$((CURRENT_GAMES + 1))
 # Get current best game
 CURRENT_BEST=$($PSQL "SELECT best_game FROM users WHERE username='$USERNAME'")
 
-# Update best game if this is better or if no best game exists
+
 if [[ -z $CURRENT_BEST || $GUESS_COUNT -lt $CURRENT_BEST ]]
 then
   UPDATE_RESULT=$($PSQL "UPDATE users SET games_played=$NEW_GAMES_PLAYED, best_game=$GUESS_COUNT WHERE username='$USERNAME'")
 else
   UPDATE_RESULT=$($PSQL "UPDATE users SET games_played=$NEW_GAMES_PLAYED WHERE username='$USERNAME'")
 fi
+
+echo "You guessed it in $GUESS_COUNT tries. The secret number was $SECRET_NUMBER. Nice job!"
